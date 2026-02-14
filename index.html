@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
   <title>Grocery List</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -29,7 +27,7 @@
 
     .container { padding: 12px 12px 110px; max-width: 600px; margin: 0 auto; }
 
-    /* ITEM CARD */
+    /* ── ITEM CARD ── */
     .item-card {
       background: #fff;
       border: 1px solid #e0e0e0;
@@ -41,30 +39,21 @@
     .item-card.selected { border-color: #111; }
 
     .item-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      cursor: pointer;
-      user-select: none;
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; cursor: pointer; user-select: none;
     }
 
     .check-box {
       width: 24px; height: 24px;
-      border: 2px solid #bbb;
-      border-radius: 5px;
-      flex-shrink: 0;
+      border: 2px solid #bbb; border-radius: 5px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       transition: all 0.15s;
     }
     .item-card.selected .check-box { background: #111; border-color: #111; }
     .item-card.selected .check-box::after {
-      content: '';
-      width: 6px; height: 11px;
-      border: 2.5px solid #fff;
-      border-top: none; border-left: none;
-      transform: rotate(45deg) translateY(-1px);
-      display: block;
+      content: ''; width: 6px; height: 11px;
+      border: 2.5px solid #fff; border-top: none; border-left: none;
+      transform: rotate(45deg) translateY(-1px); display: block;
     }
 
     .item-names { flex: 1; display: flex; flex-direction: column; gap: 1px; }
@@ -74,13 +63,16 @@
     }
     .name-en { font-size: 0.77rem; font-weight: 400; color: #999; line-height: 1.3; }
 
-    /* INPUTS */
+    /* ── INPUTS ── */
     .item-inputs { display: none; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
     .item-card.selected .item-inputs { display: flex; }
 
     .steppers-row { display: flex; gap: 8px; }
     .stepper-group { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .stepper-group label { font-size: 0.65rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stepper-group label {
+      font-size: 0.65rem; font-weight: 600; color: #888;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
 
     .stepper {
       display: flex; align-items: center;
@@ -89,11 +81,9 @@
     .stepper:focus-within { border-color: #111; }
 
     .step-btn {
-      width: 36px; height: 100%;
-      background: #f5f5f5; border: none; font-size: 1.1rem; color: #333;
-      cursor: pointer; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.12s;
+      width: 36px; height: 100%; background: #f5f5f5; border: none;
+      font-size: 1.1rem; color: #333; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; transition: background 0.12s;
     }
     .step-btn:active { background: #e0e0e0; }
 
@@ -108,7 +98,10 @@
     .step-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
     .comment-group { display: flex; flex-direction: column; gap: 4px; }
-    .comment-group label { font-size: 0.65rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+    .comment-group label {
+      font-size: 0.65rem; font-weight: 600; color: #888;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
     .comment-input {
       width: 100%; padding: 9px 12px;
       border: 1.5px solid #ddd; border-radius: 7px;
@@ -118,7 +111,7 @@
     .comment-input:focus { border-color: #111; }
     .comment-input::placeholder { color: #bbb; }
 
-    /* BOTTOM BARS */
+    /* ── BOTTOM BARS ── */
     .bottom-bar, .summary-bottom {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #fff; border-top: 1.5px solid #ddd;
@@ -127,9 +120,7 @@
     .summary-bottom { display: none; }
 
     @media (min-width: 600px) {
-      .bottom-bar, .summary-bottom {
-        left: 50%; transform: translateX(-50%); width: 600px;
-      }
+      .bottom-bar, .summary-bottom { left: 50%; transform: translateX(-50%); width: 600px; }
     }
 
     .btn-clear, .btn-edit {
@@ -146,11 +137,13 @@
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-done:active, .btn-pdf:active { background: #333; }
-    .btn-pdf.loading { opacity: 0.6; pointer-events: none; }
 
-    /* SUMMARY */
+    /* ── SUMMARY ── */
     #summary-view { display: none; }
-    .summary-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+    .summary-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; gap: 10px;
+    }
     .summary-title { font-size: 1.1rem; font-weight: 700; color: #111; }
     .summary-count { font-size: 0.78rem; color: #777; margin-top: 2px; }
 
@@ -160,110 +153,21 @@
     }
     .summary-top-row { display: flex; align-items: center; gap: 10px; }
     .summary-names { flex: 1; }
-    .s-name-kn { font-family: 'Noto Sans Kannada', sans-serif; font-size: 0.97rem; font-weight: 600; color: #111; line-height: 1.4; }
+    .s-name-kn {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 0.97rem; font-weight: 600; color: #111; line-height: 1.4;
+    }
     .s-name-en { font-size: 0.75rem; color: #999; font-weight: 400; }
     .s-qty {
       font-size: 0.82rem; font-weight: 500; color: #444;
-      background: #f0f0f0; padding: 4px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+      background: #f0f0f0; padding: 4px 10px; border-radius: 20px;
+      white-space: nowrap; flex-shrink: 0;
     }
     .s-comment { margin-top: 5px; font-size: 0.78rem; color: #999; font-style: italic; }
 
     .empty-state {
       text-align: center; padding: 50px 20px; color: #aaa;
       background: #fff; border: 1px solid #e0e0e0; border-radius: 10px;
-    }
-
-    /* ── PDF PRINT TEMPLATE (hidden, off-screen) ── */
-    #pdf-template {
-      position: fixed;
-      left: -9999px; top: 0;
-      width: 794px;           /* A4 at 96dpi */
-      background: #fff;
-      font-family: 'IBM Plex Sans', sans-serif;
-      color: #111;
-      padding: 0;
-    }
-
-    #pdf-template .pdf-header {
-      background: #111;
-      padding: 20px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    #pdf-template .pdf-header h1 { color: #fff; font-size: 18px; font-weight: 700; }
-    #pdf-template .pdf-header span { color: #aaa; font-size: 11px; }
-
-    #pdf-template .pdf-meta {
-      padding: 14px 32px 10px;
-      font-size: 11px;
-      color: #888;
-      border-bottom: 1px solid #e0e0e0;
-    }
-
-    #pdf-template .pdf-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    #pdf-template .pdf-table thead tr {
-      background: #f2f2f2;
-    }
-
-    #pdf-template .pdf-table thead th {
-      padding: 9px 32px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #666;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      text-align: left;
-    }
-    #pdf-template .pdf-table thead th:last-child { text-align: right; }
-
-    #pdf-template .pdf-table tbody tr {
-      border-bottom: 1px solid #f0f0f0;
-    }
-    #pdf-template .pdf-table tbody tr:nth-child(even) { background: #fafafa; }
-
-    #pdf-template .pdf-table td {
-      padding: 10px 32px;
-      vertical-align: middle;
-    }
-    #pdf-template .pdf-table td:last-child { text-align: right; }
-
-    #pdf-template .pdf-item-kn {
-      font-family: 'Noto Sans Kannada', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #111;
-      line-height: 1.5;
-    }
-    #pdf-template .pdf-item-en {
-      font-size: 10px;
-      color: #999;
-      margin-top: 1px;
-    }
-    #pdf-template .pdf-qty {
-      font-size: 12px;
-      font-weight: 600;
-      color: #333;
-    }
-    #pdf-template .pdf-note {
-      font-size: 10px;
-      color: #aaa;
-      font-style: italic;
-      display: block;
-      margin-top: 2px;
-      text-align: right;
-    }
-
-    #pdf-template .pdf-footer {
-      padding: 16px 32px;
-      font-size: 10px;
-      color: #ccc;
-      border-top: 1px solid #f0f0f0;
-      text-align: center;
     }
   </style>
 </head>
@@ -291,20 +195,15 @@
   </div>
 </div>
 
-<!-- List actions -->
 <div class="bottom-bar" id="bottom-bar">
   <button class="btn-clear" onclick="clearAll()">Clear All</button>
   <button class="btn-done" onclick="showSummary()">Done ✓</button>
 </div>
 
-<!-- Summary actions -->
 <div class="summary-bottom" id="summary-bottom">
   <button class="btn-edit" onclick="goBack()">← Edit</button>
-  <button class="btn-pdf" id="pdf-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+  <button class="btn-pdf" onclick="openPrintView()">⬇ Save as PDF</button>
 </div>
-
-<!-- Hidden PDF render template -->
-<div id="pdf-template"></div>
 
 <script>
   const groceries = [
@@ -516,116 +415,149 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // ── PDF GENERATION via html2canvas ──
-  async function downloadPDF() {
-    const btn = document.getElementById("pdf-btn");
-    btn.classList.add("loading");
-    btn.textContent = "Generating...";
+  // ── PRINT / SAVE AS PDF ──
+  // Builds a clean print-ready page in a new tab.
+  // On mobile: tap Share → Print → Save as PDF
+  // On desktop: Ctrl+P → Save as PDF
+  function openPrintView() {
+    const dateStr = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit", month: "short", year: "numeric"
+    });
 
-    try {
-      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    const rows = selectedItems.map((g, i) => {
+      const s = state[g.id];
+      const bg = i % 2 === 0 ? "#ffffff" : "#f9f9f9";
+      const note = s.comment
+        ? `<div style="font-size:11px;color:#aaa;font-style:italic;margin-top:3px;">📝 ${s.comment}</div>`
+        : "";
+      return `
+        <tr style="background:${bg};">
+          <td style="padding:10px 20px;border-bottom:1px solid #f0f0f0;vertical-align:middle;">
+            <div style="font-family:'Noto Sans Kannada',sans-serif;font-size:14px;font-weight:600;color:#111;line-height:1.5;">${g.kn}</div>
+            <div style="font-size:11px;color:#999;margin-top:1px;">${g.en}</div>
+            ${note}
+          </td>
+          <td style="padding:10px 20px;border-bottom:1px solid #f0f0f0;text-align:right;vertical-align:middle;white-space:nowrap;">
+            <span style="font-size:13px;font-weight:600;color:#333;">${formatQty(s)}</span>
+          </td>
+        </tr>`;
+    }).join("");
 
-      // Build the hidden HTML template with both Kannada and English
-      const rows = selectedItems.map((g, i) => {
-        const s = state[g.id];
-        const bg = i % 2 === 0 ? "#ffffff" : "#fafafa";
-        const note = s.comment ? `<span class="pdf-note">📝 ${s.comment}</span>` : "";
-        return `
-          <tr style="background:${bg};">
-            <td>
-              <div class="pdf-item-kn">${g.kn}</div>
-              <div class="pdf-item-en">${g.en}</div>
-            </td>
-            <td>
-              <div class="pdf-qty">${formatQty(s)}</div>
-              ${note}
-            </td>
-          </tr>`;
-      }).join("");
-
-      document.getElementById("pdf-template").innerHTML = `
-        <div class="pdf-header">
-          <h1>Grocery List</h1>
-          <span>${dateStr}</span>
-        </div>
-        <div class="pdf-meta">${selectedItems.length} item${selectedItems.length > 1 ? "s" : ""} selected</div>
-        <table class="pdf-table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th style="text-align:right;">Quantity</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-        <div class="pdf-footer">Grocery List App</div>
-      `;
-
-      const template = document.getElementById("pdf-template");
-      // Briefly make visible for rendering
-      template.style.left = "0";
-      template.style.top  = "0";
-      template.style.zIndex = "-1";
-
-      // Wait for Kannada font to paint
-      await document.fonts.ready;
-      await new Promise(r => setTimeout(r, 300));
-
-      const canvas = await html2canvas(template, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: "#ffffff",
-        logging: false,
-      });
-
-      // Hide again
-      template.style.left = "-9999px";
-
-      const imgData = canvas.toDataURL("image/png");
-      const { jsPDF } = window.jspdf;
-
-      const pdfW = 210; // A4 mm
-      const pdfH = (canvas.height / canvas.width) * pdfW;
-
-      const doc = new jsPDF({
-        orientation: pdfH > pdfW ? "portrait" : "landscape",
-        unit: "mm",
-        format: pdfH > 297 ? [pdfW, pdfH] : "a4",
-      });
-
-      // If content taller than A4, split across pages
-      const pageHeightMm = 297;
-      const pxPerMm = canvas.width / pdfW;
-      const pageHeightPx = pageHeightMm * pxPerMm;
-      let yOffset = 0;
-      let pageNum = 0;
-
-      while (yOffset < canvas.height) {
-        if (pageNum > 0) doc.addPage();
-
-        const sliceH = Math.min(pageHeightPx, canvas.height - yOffset);
-        const sliceCanvas = document.createElement("canvas");
-        sliceCanvas.width  = canvas.width;
-        sliceCanvas.height = sliceH;
-        sliceCanvas.getContext("2d").drawImage(canvas, 0, -yOffset);
-
-        const sliceData = sliceCanvas.toDataURL("image/png");
-        const sliceMmH  = sliceH / pxPerMm;
-        doc.addImage(sliceData, "PNG", 0, 0, pdfW, sliceMmH);
-
-        yOffset  += pageHeightPx;
-        pageNum  += 1;
-      }
-
-      doc.save("grocery-list.pdf");
-    } catch (err) {
-      console.error(err);
-      alert("Could not generate PDF. Please try again.");
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Grocery List – ${dateStr}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #fff; color: #111;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    btn.classList.remove("loading");
-    btn.innerHTML = "⬇ Download PDF";
+    .header {
+      background: #111;
+      padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header h1 { color: #fff; font-size: 18px; font-weight: 700; }
+    .header span { color: #aaa; font-size: 11px; }
+
+    .meta {
+      padding: 12px 20px 8px;
+      font-size: 11px; color: #888;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr { background: #f2f2f2; }
+    thead th {
+      padding: 9px 20px;
+      font-size: 10px; font-weight: 700; color: #666;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      text-align: left;
+    }
+    thead th:last-child { text-align: right; }
+
+    .footer {
+      padding: 14px 20px;
+      font-size: 10px; color: #ccc; text-align: center;
+      border-top: 1px solid #f0f0f0; margin-top: 8px;
+    }
+
+    /* Print tweaks */
+    @media print {
+      body { margin: 0; }
+      .no-print { display: none !important; }
+      thead { display: table-header-group; }
+      tr { page-break-inside: avoid; }
+    }
+
+    /* Print button — hidden when printing */
+    .print-btn-bar {
+      padding: 14px 20px;
+      display: flex; gap: 10px;
+    }
+    .print-btn {
+      padding: 12px 28px;
+      background: #111; color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .print-btn:active { background: #333; }
+    .close-btn {
+      padding: 12px 20px;
+      background: #fff; color: #555;
+      border: 1.5px solid #ccc; border-radius: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-btn-bar no-print">
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <button class="close-btn" onclick="window.close()">✕ Close</button>
+</div>
+
+<div class="header">
+  <h1>Grocery List</h1>
+  <span>${dateStr}</span>
+</div>
+<div class="meta">${selectedItems.length} item${selectedItems.length > 1 ? "s" : ""} selected</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th style="text-align:right;">Quantity</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${rows}
+  </tbody>
+</table>
+
+<div class="footer">Grocery List App</div>
+
+</body>
+</html>`;
+
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.write(html);
+      win.document.close();
+    } else {
+      // Fallback: if popup blocked, show instructions
+      alert("Please allow pop-ups for this site, then tap 'Save as PDF' again.");
+    }
   }
 
   buildList();
